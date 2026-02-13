@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud y Bienestar: Informe Especial</title>
+    <style>
+        /* Estilo Geral - Mais Colorido e Vibrante */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #e9f7ef; /* Fundo verde claro suave */
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            border-top: 5px solid #27ae60; /* Topo verde */
+        }
+        
+        /* Cabeçalho estilo "Portal de Saúde" */
+        header {
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #2c3e50, #27ae60);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .date {
+            font-size: 14px;
+            color: #7f8c8d;
+            background-color: #f0f2f5;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        /* Títulos e Alertas */
+        h1 {
+            color: #c0392b; /* Vermelho para alerta forte */
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+        }
+        h2 {
+            color: #27ae60; /* Verde para seções de solução */
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 24px;
+        }
+
+        /* Estilo para a nova imagem do produto */
+        .product-img-container {
+            text-align: center;
+            margin: 30px 0;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(233,247,239,1) 100%);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .product-img {
+            display: inline-block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Lista de Sintomas - Mais Visual */
+        .symptoms-box {
+            background-color: #fff9c4; /* Amarelo claro para atenção */
+            border: 2px solid #fbc02d;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            position: relative;
+        }
+        .symptoms-box h3 {
+            color: #f57f17;
+            margin-top: 0;
+        }
+        .symptoms-list {
+            padding-left: 0;
+        }
+        .symptoms-list li {
+            margin-bottom: 12px;
+            list-style-type: none;
+            padding-left: 30px;
+            position: relative;
+            font-weight: 500;
+        }
+        .symptoms-list li::before {
+            content: "😰"; /* Emoji para representar o sintoma */
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 20px;
+        }
+
+        /* Lista de Benefícios */
+        .benefits-list li {
+            margin-bottom: 10px;
+            list-style-type: none;
+            padding-left: 30px;
+            position: relative;
+        }
+        .benefits-list li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Botão de Compra (CTA) - Vibrante */
+        .cta-button {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+            background: linear-gradient(to bottom, #e74c3c, #c0392b); /* Gradiente vermelho */
+            color: white;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 6px 10px rgba(192, 57, 43, 0.3);
+            transition: transform 0.2s;
+            border: 3px solid #fff;
+        }
+        .cta-button:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Seção de Formulário e Preço - Destacada */
+        .order-section {
+            background-color: #d5f5e3; /* Fundo verde bem claro */
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            border: 3px dashed #27ae60;
+            margin-top: 40px;
+        }
+        .price-box {
+            background: #fff;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .price {
+            font-size: 42px;
+            color: #27ae60;
+            font-weight: 800;
+            margin: 0;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #e74c3c;
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        /* Rodapé */
+        .disclaimer {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 50px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            header { flex-direction: column; text-align: center; }
+            .date { margin-top: 10px; }
+            h1 { font-size: 26px; }
+            .container { padding: 20px; margin: 10px; }
+            .price { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">🌿 Vida & Salud Natural</div>
+        <div class="date">📅 Publicado: 13 de Febrero de 2026</div>
+    </header>
+
+    <h1>¡ALERTA MUNDIAL! 15 millones de personas mueren cada año porque son víctimas de los parásitos</h1>
+    
+    <p style="font-size: 18px;">Muchos ignoran el peligro, pero los parásitos son una amenaza silenciosa que puede estar afectando tu salud ahora mismo. Según investigaciones, la infección puede ocurrir por agua, comida, mascotas o lugares públicos.</p>
+
+    <div class="symptoms-box">
+        <h3>⚠️ ¿Tienes alguno de estos síntomas? Comprueba ahora:</h3>
+        <ul class="symptoms-list">
+            <li>Alergia (erupciones, ojos llorosos, secreción nasal)</li>
+            <li>Resfriados frecuentes, amigdalitis, congestión nasal</li>
+            <li>Fatiga crónica (te cansas rápidamente hagas lo que hagas)</li>
+            <li>Dolores de cabeza frecuentes, estreñimiento y diarrea</li>
+            <li>Dolor muscular y articular</li>
+            <li>Nerviosismo, insomnio y trastornos del apetito</li>
+            <li>Ojeras y bolsas bajo los ojos</li>
+        </ul>
+        <p style="font-weight: bold; color: #d35400;">Si marcaste uno o más síntomas, tu cuerpo podría necesitar ayuda inmediata.</p>
+    </div>
+
+    <h2>La Solución Natural y Certificada: WORTEX</h2>
+    <p>Wortex es un producto seguro contra los parásitos. Su fórmula única elimina completamente los parásitos y las lombrices intestinales del cuerpo en solo <strong>30 días</strong>.</p>
+
+    <div class="product-img-container">
+        <img src="Wortex.png" alt="Wortex Suplemento Natural" class="product-img" width="400">
+        <p style="font-size: 14px; color: #27ae60; margin-top: 10px;">*Fórmula Antioxidante con Extractos Naturales</p>
+    </div>
+
+    <h2>¿Por qué Wortex es mejor que los químicos?</h2>
+    <p>A diferencia de las pastillas químicas que pueden causar efectos secundarios, Wortex destaca por ser una alternativa natural y efectiva:</p>
+    <ul class="benefits-list">
+        <li><strong>Purga los parásitos:</strong> En solo 1 ciclo de tratamiento gracias a los taninos.</li>
+        <li><strong>Protección total:</strong> Mejora la salud del hígado, corazón, pulmones, estómago y piel.</li>
+        <li><strong>Sin efectos secundarios:</strong> A diferencia de químicos que causan mareos o náuseas.</li>
+        <li><strong>Fórmula Natural:</strong> Cápsulas fáciles de tomar para una desintoxicación segura.</li>
+    </ul>
+
+    <h2>¿Cómo es el proceso de compra seguro?</h2>
+    <p>Entendemos la preocupación por las compras en línea. Por eso, nuestro proceso es 100% seguro y sin riesgos para ti:</p>
+    <ol style="font-weight: 500; color: #2c3e50;">
+        <li>Haces un pedido en la página web (llenando el formulario abajo).</li>
+        <li>Un especialista contacta contigo para confirmar detalles.</li>
+        <li>Te enviamos el paquete discretamente a tu domicilio.</li>
+        <li style="color: #c0392b; font-weight: bold; font-size: 18px;">¡PAGO CONTRA ENTREGA! Solo pagas cuando recibes el producto en tus manos.</li>
+    </ol>
+
+    <div class="order-section" id="formulario">
+        <h3 style="color: #27ae60; font-size: 28px;">¡OFERTA ESPECIAL POR TIEMPO LIMITADO!</h3>
+        
+        <div class="price-box">
+            <p class="old-price">Precio Normal: 1180 MXN</p>
+            <p class="price">PRECIO HOY: 590 MXN</p>
+        </div>
+        
+        <p><em>*Oferta válida solo para residentes de México (Verifica las regiones de entrega).</em></p>
+
+        <a href="https://s6pag.doctorfox1ck.com/l" class="cta-button">👉 PEDIR WORTEX AHORA <br><small style="font-weight: normal; font-size: 16px;">(Pagas al recibir el producto)</small></a>
+        
+        <p><small>🔥 ¡Atención! Quedan pocas unidades con este descuento.</small></p>
+    </div>
+
+    <div class="disclaimer">
+        <p>Este sitio no es parte del sitio web de Facebook o Facebook Inc. Además, este sitio no está respaldado por Facebook de ninguna manera. FACEBOOK es una marca registrada de FACEBOOK, Inc.</p>
+        <p>La información contenida en este sitio web es solo para fines informativos y no sustituye el consejo médico profesional. Los resultados pueden variar de una persona a otra.</p>
+    </div>
+</div>
+
+</body>
+</html>
